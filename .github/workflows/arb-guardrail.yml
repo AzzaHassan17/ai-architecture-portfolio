@@ -3,7 +3,6 @@ name: ARB guardrail
 on:
   pull_request:
   push:
-    branches: [main]
 
 jobs:
   guardrail:
@@ -18,3 +17,7 @@ jobs:
         run: python tools/arb_guardrail.py
       - name: Self-test - the bad design must trigger every rule
         run: python tools/arb_guardrail.py --expect-fail tests/bad-design.yaml
+      - name: PoC offline evals - release gate
+        run: python poc/evals/run_evals.py
+        env:
+          LLM_PROVIDER: offline

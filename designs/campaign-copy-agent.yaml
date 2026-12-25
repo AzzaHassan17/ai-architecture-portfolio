@@ -5,7 +5,7 @@ adr: adr/ADR-001-managed-llm-api-vs-self-hosted.md
 components:
   - id: cdp
     type: store
-    region: me-central-1
+    region: ksa-riyadh
   - id: copy_agent
     type: agent
     mode: batch
@@ -18,11 +18,11 @@ components:
       kill_switch: feature flag copy_agent.enabled
   - id: llm_gateway
     type: service
-    region: me-central-1
+    region: ksa-riyadh
   - id: llm_api
     type: llm
     external: true
-    region: me-central-1          # region-pinned endpoint, no training on our data
+    region: ksa-riyadh          # region-pinned endpoint, no training on our data
     eval:
       offline: inherited from copy_agent golden set
       online_kpi: gateway error rate and token spend per campaign

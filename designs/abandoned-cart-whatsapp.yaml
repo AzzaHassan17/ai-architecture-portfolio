@@ -4,7 +4,7 @@ adr: adr/ADR-004-abandoned-cart-trigger-flink-timer.md
 
 components:
   - {id: ecommerce_service, type: service}
-  - {id: operational_db, type: operational_db, owner: ecommerce_service, region: me-central-1}
+  - {id: operational_db, type: operational_db, owner: ecommerce_service, region: ksa-riyadh}
   - {id: cdc, type: cdc}
   - {id: kafka, type: stream}
   - id: flink_abandonment
@@ -12,7 +12,7 @@ components:
     mode: stream
     justification: cart state at send time decides if the nudge is right or wrong; batch sends to buyers
     latency_budget_ms: 5000
-  - {id: cdp, type: store, region: me-central-1}
+  - {id: cdp, type: store, region: ksa-riyadh}
   - id: rec_engine
     type: recommender
     mode: stream
@@ -27,7 +27,7 @@ components:
   - id: whatsapp
     type: channel
     external: true
-    region: me-central-1          # BSP hosting region
+    region: ksa-riyadh          # BSP hosting region
     sends_to_customer: true
     consent_check: true           # opt-in + 24 h cap + quiet hours checked in CDP before send
     generates_content: false
